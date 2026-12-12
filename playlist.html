@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist David &amp; Sammya — Omar Courtz</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        .playlist-box {
+            margin-top: 16px;
+            text-align: left;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 12px;
+        }
+
+        .playlist-titulo {
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.75;
+            margin-bottom: 8px;
+        }
+
+        .playlist-lista {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .playlist-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .playlist-item.activa {
+            background: rgba(168, 85, 247, 0.28);
+            border: 1px solid rgba(192, 132, 252, 0.55);
+        }
+
+        .playlist-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .playlist-tema {
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .playlist-artista {
+            font-size: 0.75rem;
+            opacity: 0.72;
+        }
+
+        .playlist-estado {
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="fondo-video-contenedor" aria-hidden="true">
+        <video id="video-fondo" loop muted playsinline preload="metadata">
+            <source src="video/omar-court-intro.mp4" type="video/mp4">
+        </video>
+        <div class="capa-oscura-video"></div>
+    </div>
+
+    <section id="reproductor" class="pantalla activa">
+        <div class="resplandor-morado"></div>
+        <main class="player-card">
+            <header class="player-header">
+                <span class="badge-live">● DAVID &amp; SAMMYA • PLAYLIST</span>
+                <a href="index.html" class="btn-mini">INICIO</a>
+            </header>
+
+            <div class="caratula-wrapper">
+                <div id="caratula-box" class="caratula-box">
+                    <div class="caratula-arte">
+                        <span class="caratula-tag">D&amp;S</span>
+                        <strong id="caratula-titulo">UNA NOTI</strong>
+                        <small id="caratula-artista">Omar Courtz</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-pista">
+                <h2 id="titulo-cancion" class="titulo-cancion">Una Noti</h2>
+                <p id="artista-cancion" class="artista-cancion">Omar Courtz</p>
+            </div>
+
+            <div class="barra-progreso-contenedor">
+                <input id="barra-progreso" class="barra-progreso" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción">
+                <div class="tiempos">
+                    <span id="tiempo-actual">0:00</span>
+                    <span id="tiempo-total">0:00</span>
+                </div>
+            </div>
+
+            <div class="controles-principales">
+                <button id="btn-anterior" class="btn-control" type="button" aria-label="Canción anterior">⏮</button>
+                <button id="btn-play-pause" class="btn-play" type="button" aria-label="Reproducir o pausar">▶</button>
+                <button id="btn-siguiente" class="btn-control" type="button" aria-label="Siguiente canción">⏭</button>
+            </div>
+
+            <div class="control-volumen">
+                <label for="barra-volumen" class="etiqueta-volumen">🔊 VOL</label>
+                <input id="barra-volumen" class="barra-volumen" type="range" min="0" max="1" value="0.85" step="0.01" aria-label="Volumen de la música">
+                <span id="valor-volumen" class="valor-volumen">85%</span>
+            </div>
+
+            <div class="playlist-box">
+                <p class="playlist-titulo">CANCIONES • DAVID &amp; SAMMYA</p>
+                <ul id="lista-playlist" class="playlist-lista"></ul>
+            </div>
+
+            <p id="estado-audio" class="estado-audio">Selecciona o pulsa ▶ para escuchar</p>
+        </main>
+    </section>
+
+    <audio id="audio-player" preload="metadata"></audio>
+
+    <script>
+        const temas = [
+            {
+                titulo: "Una Noti",
+                artista: "Omar Courtz",
+                src: "audio/una-noti.mp3"
+            },
+            {
+                titulo: "WO OH OH",
+                artista: "Omar Courtz",
+                src: "audio/wo-oh-oh.mp3"
+            }
+        ];
+
+        const videoFondo = document.getElementById("video-fondo");
+        const audio = document.getElementById("audio-player");
+        const btnPlayPause = document.getElementById("btn-play-pause");
+        const btnAnterior = document.getElementById("btn-anterior");
+        const btnSiguiente = document.getElementById("btn-siguiente");
+        const barraProgreso = document.getElementById("barra-progreso");
+        const barraVolumen = document.getElementById("barra-volumen");
+        const valorVolumen = document.getElementById("valor-volumen");
+        const tiempoActualEl = document.getElementById("tiempo-actual");
+        const tiempoTotalEl = document.getElementById("tiempo-total");
+        const tituloCancionEl = document.getElementById("titulo-cancion");
+        const artistaCancionEl = document.getElementById("artista-cancion");
+        const caratulaTituloEl = document.getElementById("caratula-titulo");
+        const caratulaArtistaEl = document.getElementById("caratula-artista");
+        const caratulaBox = document.getElementById("caratula-box");
+        const listaPlaylistEl = document.getElementById("lista-playlist");
+        const estadoAudioEl = document.getElementById("estado-audio");
+
+        let indiceTema = 0;
+        let arrastrandoProgreso = false;
+
+        audio.volume = parseFloat(barraVolumen.value);
+
+        if (videoFondo) {
+            videoFondo.muted = true;
+            videoFondo.play().catch(() => {});
+        }
+
+        function renderizarPlaylist() {
+            listaPlaylistEl.innerHTML = "";
+            const estaSonando = !audio.paused;
+
+            temas.forEach((tema, idx) => {
+                const li = document.createElement("li");
+                li.className = `playlist-item${idx === indiceTema ? " activa" : ""}`;
+
+                const info = document.createElement("div");
+                info.className = "playlist-info";
+
+                const titulo = document.createElement("span");
+                titulo.className = "playlist-tema";
+                titulo.textContent = `${idx + 1}. ${tema.titulo}`;
+
+                const artista = document.createElement("span");
+                artista.className = "playlist-artista";
+                artista.textContent = tema.artista;
+
+                const estado = document.createElement("span");
+                estado.className = "playlist-estado";
+                estado.textContent = idx === indiceTema ? (estaSonando ? "❚❚" : "▶") : "♪";
+
+                info.appendChild(titulo);
+                info.appendChild(artista);
+                li.appendChild(info);
+                li.appendChild(estado);
+
+                li.addEventListener("click", () => {
+                    cargarTema(idx, true);
+                });
+
+                listaPlaylistEl.appendChild(li);
+            });
+        }
+
+        function actualizarVisualReproduccion(estaReproduciendo) {
+            btnPlayPause.textContent = estaReproduciendo ? "❚❚" : "▶";
+            caratulaBox.classList.toggle("girando", estaReproduciendo);
+            renderizarPlaylist();
+        }
+
+        function formatearTiempo(segundos) {
+            if (!Number.isFinite(segundos) || segundos < 0) return "0:00";
+            const mins = Math.floor(segundos / 60);
+            const secs = Math.floor(segundos % 60);
+            return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+        }
+
+        function cargarTema(indice, autoPlay = false) {
+            indiceTema = ((indice % temas.length) + temas.length) % temas.length;
+            const tema = temas[indiceTema];
+
+            tituloCancionEl.textContent = tema.titulo;
+            artistaCancionEl.textContent = tema.artista;
+            caratulaTituloEl.textContent = tema.titulo.toUpperCase();
+            caratulaArtistaEl.textContent = tema.artista;
+
+            audio.src = tema.src;
+            audio.load();
+            barraProgreso.value = 0;
+            tiempoActualEl.textContent = "0:00";
+            tiempoTotalEl.textContent = "0:00";
+            estadoAudioEl.textContent = `Cargando ${tema.src}...`;
+            renderizarPlaylist();
+
+            if (autoPlay) {
+                reproducirAudio();
+            } else {
+                actualizarVisualReproduccion(false);
+            }
+        }
+
+        function reproducirAudio() {
+            audio.play()
+                .then(() => {
+                    actualizarVisualReproduccion(true);
+                    estadoAudioEl.textContent = `Reproduciendo: ${temas[indiceTema].titulo}`;
+                })
+                .catch(() => {
+                    actualizarVisualReproduccion(false);
+                    estadoAudioEl.textContent = "Pulsa ▶ o toca una canción para reproducir.";
+                });
+        }
+
+        function pausarAudio() {
+            audio.pause();
+            actualizarVisualReproduccion(false);
+            estadoAudioEl.textContent = "Pausado";
+        }
+
+        btnPlayPause.addEventListener("click", () => {
+            if (audio.paused) {
+                reproducirAudio();
+            } else {
+                pausarAudio();
+            }
+        });
+
+        btnAnterior.addEventListener("click", () => {
+            cargarTema(indiceTema - 1, true);
+        });
+
+        btnSiguiente.addEventListener("click", () => {
+            cargarTema(indiceTema + 1, true);
+        });
+
+        barraVolumen.addEventListener("input", () => {
+            const vol = parseFloat(barraVolumen.value);
+            audio.volume = vol;
+            valorVolumen.textContent = `${Math.round(vol * 100)}%`;
+        });
+
+        audio.addEventListener("loadedmetadata", () => {
+            tiempoTotalEl.textContent = formatearTiempo(audio.duration);
+        });
+
+        audio.addEventListener("timeupdate", () => {
+            if (!arrastrandoProgreso && Number.isFinite(audio.duration) && audio.duration > 0) {
+                barraProgreso.value = (audio.currentTime / audio.duration) * 100;
+            }
+            tiempoActualEl.textContent = formatearTiempo(audio.currentTime);
+        });
+
+        barraProgreso.addEventListener("input", () => {
+            arrastrandoProgreso = true;
+            if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                const tiempoPreview = (parseFloat(barraProgreso.value) / 100) * audio.duration;
+                tiempoActualEl.textContent = formatearTiempo(tiempoPreview);
+            }
+        });
+
+        barraProgreso.addEventListener("change", () => {
+            if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                audio.currentTime = (parseFloat(barraProgreso.value) / 100) * audio.duration;
+            }
+            arrastrandoProgreso = false;
+        });
+
+        audio.addEventListener("ended", () => {
+            cargarTema(indiceTema + 1, true);
+        });
+
+        audio.addEventListener("error", () => {
+            actualizarVisualReproduccion(false);
+            estadoAudioEl.textContent = `No se pudo cargar ${temas[indiceTema].src}`;
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const temaSolicitado = parseInt(params.get("tema") || "0", 10);
+        const indiceInicial = Number.isInteger(temaSolicitado) && temaSolicitado >= 0 ? temaSolicitado : 0;
+
+        cargarTema(indiceInicial, true);
+    </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    color: #ffffff;
+    background-color: #090611;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* VIDEO DE FONDO */
+.fondo-video-contenedor {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #271147 0%, #090611 70%);
+}
+
+#video-fondo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.25) contrast(1.08) brightness(0.75);
+}
+
+.capa-oscura-video {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        rgba(12, 6, 24, 0.55) 0%,
+        rgba(16, 7, 34, 0.72) 55%,
+        rgba(7, 4, 14, 0.88) 100%
+    );
+}
+
+/* BOTÓN FLOTANTE DE AUDIO DEL VIDEO */
+#btn-audio-video {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 30;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    background: rgba(18, 10, 34, 0.78);
+    color: #f5e9ff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#btn-audio-video:hover {
+    transform: translateY(-1px);
+    background: rgba(126, 34, 206, 0.85);
+}
+
+/* ETIQUETA URBANA */
+.sello-urbano {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #e9d5ff;
+    background: rgba(147, 51, 234, 0.25);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+}
+
+/* PORTADA */
+#portada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 20px;
+    gap: 16px;
+}
+
+#portada h1 {
+    font-size: clamp(2.8rem, 8vw, 5.2rem);
+    letter-spacing: 3px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-shadow: 0 6px 28px rgba(168, 85, 247, 0.65);
+}
+
+#portada p {
+    max-width: 480px;
+    font-size: 1.05rem;
+    color: #e2d9f3;
+    line-height: 1.5;
+}
+
+#btn-subir-volumen,
+#btn-entrar-player {
+    margin-top: 8px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #9333ea, #c026d3);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(147, 51, 234, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btn-subir-volumen:hover,
+#btn-entrar-player:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 34px rgba(192, 38, 211, 0.65);
+}
+
+/* PANTALLA INTRO */
+#intro {
+    min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.intro-contenido {
+    max-width: 460px;
+    width: 100%;
+    padding: 34px 24px;
+    border-radius: 24px;
+    background: rgba(16, 9, 30, 0.72);
+    border: 1px solid rgba(192, 132, 252, 0.35);
+    backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.intro-contenido h2 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    letter-spacing: 2px;
+}
+
+.intro-contenido p {
+    color: #d8b4fe;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+#contador-intro {
+    font-size: 0.9rem;
+    color: #c4b5fd;
+    margin-top: 4px;
+}
+
+/* REPRODUCTOR */
+#reproductor {
+    min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+}
+
+.tarjeta-player {
+    width: 100%;
+    max-width: 430px;
+    padding: 24px;
+    border-radius: 26px;
+    background: rgba(17, 10, 33, 0.82);
+    border: 1px solid rgba(192, 132, 252, 0.32);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* ECUALIZADOR */
+.ecualizador {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+}
+
+.ecualizador span {
+    width: 4px;
+    height: 5px;
+    border-radius: 4px;
+    background: #c084fc;
+    transition: height 0.2s ease;
+}
+
+.ecualizador.activo span:nth-child(1) { animation: onda 0.7s infinite ease-in-out; }
+.ecualizador.activo span:nth-child(2) { animation: onda 0.5s infinite ease-in-out 0.1s; }
+.ecualizador.activo span:nth-child(3) { animation: onda 0.8s infinite ease-in-out 0.2s; }
+.ecualizador.activo span:nth-child(4) { animation: onda 0.6s infinite ease-in-out 0.15s; }
+
+@keyframes onda {
+    0%, 100% { height: 5px; }
+    50% { height: 18px; }
+}
+
+/* CARÁTULA */
+.caratula-box {
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 30%, #a855f7, #3b0764 75%);
+    border: 3px solid rgba(216, 180, 254, 0.45);
+    box-shadow: 0 10px 30px rgba(147, 51, 234, 0.45);
+}
+
+.caratula-box.girando {
+    animation: girarDisco 8s linear infinite;
+}
+
+@keyframes girarDisco {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.disco-centro {
+    font-size: 2.6rem;
+}
+
+#titulo-tema {
+    text-align: center;
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+#subtitulo-tema {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #c4b5fd;
+    margin-bottom: 8px;
+}
+
+.estado-audio {
+    min-height: 18px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #f87171;
+    margin-bottom: 10px;
+}
+
+/* PROGRESO */
+.progreso-caja {
+    margin-bottom: 16px;
+}
+
+#barra-progreso {
+    width: 100%;
+    accent-color: #c084fc;
+    cursor: pointer;
+}
+
+.tiempos {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: #d8b4fe;
+    margin-top: 4px;
+}
+
+/* CONTROLES */
+.controles-player {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+
+.controles-player button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 180, 254, 0.3);
+    background: rgba(126, 34, 206, 0.3);
+    color: #ffffff;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+#btn-play {
+    width: 60px;
+    height: 60px;
+    font-size: 1.35rem;
+    background: linear-gradient(135deg, #9333ea, #c026d3);
+    border: none;
+}
+
+.controles-player button:hover {
+    transform: scale(1.06);
+    background: rgba(147, 51, 234, 0.55);
+}
+
+#btn-play:hover {
+    background: linear-gradient(135deg, #a855f7, #d946ef);
+}
+
+/* EXTRAS Y VOLUMEN */
+.extras-fila {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.btn-extra {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(216, 180, 254, 0.25);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ede9fe;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.btn-extra.encendido {
+    background: rgba(147, 51, 234, 0.45);
+    border-color: #d8b4fe;
+    color: #ffffff;
+}
+
+.volumen-caja {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+#barra-volumen {
+    flex: 1;
+    accent-color: #c084fc;
+    cursor: pointer;
+}
+
+/* LISTA DE TEMAS */
+#lista-temas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+#lista-temas li {
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+#lista-temas li:hover {
+    background: rgba(147, 51, 234, 0.22);
+}
+
+#lista-temas li.activo {
+    background: rgba(147, 51, 234, 0.35);
+    border-color: rgba(216, 180, 254, 0.5);
+    font-weight: 700;
+}
