@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIENVENIDOS DAVID Y SAMMYA — Omar Courtz</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!-- VIDEO DE FONDO EN TODA LA APLICACIÓN -->
+    <div class="fondo-video-contenedor" aria-hidden="true">
+        <video id="video-fondo" loop muted playsinline preload="auto">
+            <source src="video/omar-court-intro.mp4" type="video/mp4">
+        </video>
+        <div class="capa-oscura-video"></div>
+    </div>
+
+    <!-- PANTALLA 1: PORTADA INICIAL -->
+    <section id="portada" class="pantalla activa">
+        <div class="resplandor-morado"></div>
+        <div class="contenido-portada">
+            <p class="etiqueta-superior">DAVID &amp; SAMMYA • OMAR COURTZ</p>
+            <h1 class="titulo-artista">BIENVENIDOS DAVID Y SAMMYA</h1>
+            <button id="btn-subir-volumen" class="btn-principal" type="button">
+                SUBE EL VOLUMEN
+            </button>
+        </div>
+    </section>
+
+    <!-- PANTALLA 2: INTRO INTERACTIVA -->
+    <section id="intro" class="pantalla">
+        <div class="resplandor-morado"></div>
+        <div class="caja-intro">
+            <p class="etiqueta-superior">DAVID &amp; SAMMYA • INTRO ACTIVA</p>
+            <h2 class="titulo-intro">BIENVENIDOS DAVID Y SAMMYA</h2>
+            <p class="mensaje-intro">Sonando: Una Noti. La intro sigue hasta que tú decidas pasar a la 2da canción.</p>
+
+            <div class="acciones-intro">
+                <button id="btn-segunda-cancion" class="btn-principal" type="button">
+                    PONER 2DA CANCIÓN (WO OH OH)
+                </button>
+                <button id="btn-entrar-ahora" class="btn-secundario" type="button">
+                    IR A LA PLAYLIST
+                </button>
+                <button id="btn-volver-portada" class="btn-secundario" type="button">
+                    VOLVER
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <audio id="audio-player" src="audio/una-noti.mp3" loop preload="auto"></audio>
+
+    <script>
+        const portada = document.getElementById("portada");
+        const intro = document.getElementById("intro");
+
+        const btnSubirVolumen = document.getElementById("btn-subir-volumen");
+        const btnSegundaCancion = document.getElementById("btn-segunda-cancion");
+        const btnEntrarAhora = document.getElementById("btn-entrar-ahora");
+        const btnVolverPortada = document.getElementById("btn-volver-portada");
+
+        const videoFondo = document.getElementById("video-fondo");
+        const audio = document.getElementById("audio-player");
+
+        let navegando = false;
+
+        function iniciarVideoYMusicaAlClic() {
+            if (videoFondo) {
+                videoFondo.loop = true;
+                videoFondo.currentTime = 0;
+                videoFondo.muted = true;
+                videoFondo.play().catch(() => {});
+            }
+
+            if (audio) {
+                audio.loop = true;
+                audio.currentTime = 0;
+                audio.volume = 0.85;
+                audio.play().catch(() => {});
+            }
+        }
+
+        function irAPaginaPlaylist(indiceInicial = 0) {
+            if (navegando) return;
+            navegando = true;
+            window.location.href = `playlist.html?tema=${indiceInicial}`;
+        }
+
+        function abrirIntroOmar() {
+            navegando = false;
+            portada.classList.remove("activa");
+            intro.classList.add("activa");
+            iniciarVideoYMusicaAlClic();
+        }
+
+        function volverAPortada() {
+            navegando = false;
+
+            if (audio) {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+            if (videoFondo) {
+                videoFondo.pause();
+                videoFondo.muted = true;
+                videoFondo.currentTime = 0;
+            }
+
+            intro.classList.remove("activa");
+            portada.classList.add("activa");
+        }
+
+        btnSubirVolumen.addEventListener("click", (e) => {
+            e.stopPropagation();
+            abrirIntroOmar();
+        });
+
+        portada.addEventListener("click", () => {
+            if (portada.classList.contains("activa")) {
+                abrirIntroOmar();
+            }
+        });
+
+        btnSegundaCancion.addEventListener("click", () => irAPaginaPlaylist(1));
+        btnEntrarAhora.addEventListener("click", () => irAPaginaPlaylist(0));
+        btnVolverPortada.addEventListener("click", volverAPortada);
+    </script>
+</body>
+</html>
